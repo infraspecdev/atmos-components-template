@@ -1,6 +1,6 @@
 # Terraform Infrastructure Components Template
 
-A template repository for creating reusable Terraform components that are consumed by [Atmos](https://atmos.tools/) stacks. Each component is a self Terraform root module that gets referenced from your stacks repo through source pinning with versioned tags.
+A template repository for creating reusable Terraform components that are consumed by Atmos stacks. Each component is a self Terraform root module that gets referenced from your stacks repo through source pinning with versioned tags.
 
 ## Repository Structure
 
@@ -15,7 +15,7 @@ A template repository for creating reusable Terraform components that are consum
 │       ├── provider.tf      # Provider configuration
 │       └── data.tf          # Data source lookups
 ├── .github/workflows/
-│   ├── terraform-validate.yaml   # Runs fmt check and validate on PRs
+│   ├── terraform-validate.yaml   # Runs fmt check and validate on PR
 │   ├── pr-title-check.yaml       # Enforces conventional commit PR titles
 │   └── release-version.yaml      # Semantic versioning on merge to main
 ├── .gitignore
@@ -24,14 +24,14 @@ A template repository for creating reusable Terraform components that are consum
 
 ## How It Works
 
-1. Each component lives under `components/terraform/<component-name>/`
+1. Each component live under `components/terraform/<component-name>/`
 2. Stacks repos reference components from this repo using source pinning:
    ```yaml
    source:
      uri: github.com/<org>/<this-repo>.git//components/terraform/<component-name>
      version: v1.0.0
    ```
-3. When changes are merged to `main`, semantic-release auto-creates a new version tag based on conventional commits
+3. When changes are merged to `main`, semantic-release auto-creates a new version tag based on commit messages
 
 ## Getting Started
 
@@ -39,7 +39,7 @@ A template repository for creating reusable Terraform components that are consum
 2. Remove the `sample-component` directory
 3. Create your component under `components/terraform/<your-component>/` with the standard files (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `provider.tf`, `data.tf`)
 4. Install pre-commit hooks if applicable
-5. Open a PR with a conventional commit title (e.g., `feat: Add s3 component`)
+5. Open a PR with a commit title (e.g., `feat: Add s3 component`)
 6. On merge, a version tag is automatically created
 
 ## Adding a New Component
