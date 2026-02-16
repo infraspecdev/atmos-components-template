@@ -38,7 +38,18 @@ A template repository for creating reusable Terraform components that are consum
 1. Use this repo as a GitHub template
 2. Remove the `sample-component` directory
 3. Create your component under `components/terraform/<your-component>/` with the standard files (`main.tf`, `variables.tf`, `outputs.tf`, `versions.tf`, `provider.tf`, `data.tf`)
-4. Install pre-commit hooks if applicable
+4. Install and configure pre-commit hooks:
+   ```bash
+   # Install pre-commit (if not already installed)
+   pip install pre-commit
+   # or with homebrew: brew install pre-commit
+
+   # Install the git hooks
+   pre-commit install
+
+   # (Optional) Run against all files
+   pre-commit run --all-files
+   ```
 5. Open a PR with a commit title (e.g., `feat: Add s3 component`)
 6. On merge, a version tag is automatically created
 
@@ -58,12 +69,23 @@ Every component should include these baseline variables:
 | `tags` | Map of tags applied to all resources |
 | `stage` | Atmos stage name for state management |
 
+## Pre-commit Hooks
+
+This repository includes pre-commit hooks to ensure code quality:
+
+| Hook | Description |
+|---|---|
+| `check-merge-conflict` | Prevents committing files with merge conflict markers |
+| `terraform_fmt` | Automatically formats Terraform files to canonical format |
+| `terraform_validate` | Validates Terraform configuration syntax |
+
 ## CI/CD
 
 | Workflow | Trigger | Description |
 |---|---|---|
 | `terraform-validate.yaml` | PR to `main` | Checks formatting and runs `terraform validate` on each component |
 | `pr-title-check.yaml` | PR opened/edited | Validates PR title follows conventional commits (`feat:`, `fix:`, `chore:`, etc.) |
+| `release-preview.yaml` | PR to `main` | Previews the next semantic version and release notes via dry-run |
 | `release-version.yaml` | Push to `main` | Creates a semantic version tag via [semantic-release](https://github.com/semantic-release/semantic-release) |
 
 ## Components
