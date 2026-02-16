@@ -83,6 +83,7 @@ This repository includes pre-commit hooks to ensure code quality:
 
 | Workflow | Trigger | Description |
 |---|---|---|
+| `pre-commit.yaml` | PR to `main` | Runs pre-commit hooks (merge conflict check, `terraform fmt`, `terraform validate`) |
 | `terraform-validate.yaml` | PR to `main` | Checks formatting and runs `terraform validate` on each component |
 | `pr-title-check.yaml` | PR opened/edited | Validates PR title follows conventional commits (`feat:`, `fix:`, `chore:`, etc.) |
 | `release-preview.yaml` | PR to `main` | Previews the next semantic version and release notes via dry-run |
